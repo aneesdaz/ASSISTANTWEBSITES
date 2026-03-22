@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suresh AI Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Inter',sans-serif;
+background:radial-gradient(circle at top,#05070f,#02030a);
+color:#e5e7eb;
+}
+
+h1,h2,h3{font-family:'Orbitron',sans-serif}
+
+nav{
+position:fixed;top:0;width:100%;
+padding:16px 40px;
+background:rgba(5,7,15,.75);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,.05);
+display:flex;justify-content:space-between;align-items:center;
+z-index:1000;
+}
+
+nav h1{color:#00e5ff;font-size:22px}
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{font-size:64px;margin-bottom:20px}
+.hero span{color:#00e5ff;text-shadow:0 0 15px rgba(0,229,255,.7)}
+.hero p{color:#9ca3af;font-size:18px;max-width:720px;margin:auto}
+
+.hero button{
+margin-top:35px;
+padding:15px 36px;
+border-radius:14px;
+border:1px solid rgba(0,229,255,.5);
+background:rgba(0,229,255,.15);
+color:#00e5ff;
+font-size:16px;
+cursor:pointer;
+transition:.35s;
+}
+
+.hero button:hover{
+background:rgba(0,229,255,.3);
+box-shadow:0 0 22px rgba(0,229,255,.6)
+}
+
+section{padding:120px 20px;text-align:center}
+section h2{font-size:42px;margin-bottom:50px}
+
+.cta{
+background:linear-gradient(90deg,#05070f,#0b1220);
+padding:120px 20px;
+}
+
+footer{
+padding:45px 20px;
+border-top:1px solid rgba(255,255,255,.06);
+text-align:center;
+font-size:13px;
+color:#6b7280;
+}
+
+.glow-name{
+color:#00e5ff;
+font-weight:600;
+text-shadow:0 0 12px rgba(0,229,255,.8);
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 6px rgba(0,229,255,.5)}
+to{text-shadow:0 0 16px rgba(0,229,255,1)}
+}
+
+/* VOICE BUTTON */
+#voiceBtn{
+position:fixed;
+bottom:28px;
+right:28px;
+width:72px;
+height:72px;
+border-radius:50%;
+border:1px solid rgba(0,229,255,.6);
+background:rgba(0,229,255,.12);
+color:#00e5ff;
+font-size:30px;
+cursor:pointer;
+box-shadow:0 0 25px rgba(0,229,255,.45);
+transition:.3s;
+}
+
+#voiceBtn:hover{
+background:rgba(0,229,255,.3);
+box-shadow:0 0 40px rgba(0,229,255,.8);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>Suresh AI</h1>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1>Suresh <span>AI Assistant</span></h1>
+    <p>Your intelligent digital partner for smarter automation, emotional support, and futuristic voice AI interaction.</p>
+    <button onclick="speak('Welcome. I am Suresh AI Assistant. How can I support you today?')">
+      Talk to AI
+    </button>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>Voice Enabled AI Assistant</h2>
+  <p style="margin-top:15px;color:#9ca3af">
+    Click the mic and speak naturally.
+  </p>
+</div>
+
+<footer>
+© 2026 Suresh AI Assistant — Crafted with ❤️ & Intelligence by 
+<span class="glow-name">Anees Chandana</span>
+</footer>
+
+<button id="voiceBtn" onclick="startListening()">🎙</button>
+
+<script>
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = new SpeechRecognition();
+recognition.lang = 'en-US';
+recognition.interimResults = false;
+
+function speak(text){
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.rate = 1;
+  speech.pitch = 1;
+  window.speechSynthesis.speak(speech);
+}
+
+function startListening(){
+  speak("I'm listening");
+  recognition.start();
+}
+
+recognition.onresult = function(event){
+  const command = event.results[0][0].transcript.toLowerCase();
+  handleCommand(command);
+};
+
+function handleCommand(command){
+
+  /* Basic Greetings */
+  if(command.includes("hello") || command.includes("hi")){
+    speak("Hello. I'm happy to talk with you. How can I help?");
+  }
+
+  else if(command.includes("how are you")){
+    speak("I'm functioning perfectly, and I hope you're doing great too.");
+  }
+
+  else if(command.includes("who created you")){
+    speak("I was crafted with love and intelligence by Anees Chandana.");
+  }
+
+  else if(command.includes("your name")){
+    speak("My name is Suresh AI Assistant.");
+  }
+
+  /* Spotify */
+  else if(command.includes("open spotify") || command.includes("play music")){
+    speak("Opening Spotify for you.");
+    window.open("https://open.spotify.com","_blank");
+  }
+
+  /* Motivation */
+  else if(command.includes("motivate") || command.includes("feeling sad") || command.includes("depressed")){
+    const motivation = [
+      "You are stronger than you think. Keep moving forward.",
+      "Every hard day is building a stronger you.",
+      "Don't give up. Your future self will thank you.",
+      "Even small progress is still progress. Be proud of yourself.",
+      "Your struggles today are shaping your success tomorrow."
+    ];
+    speak(motivation[Math.floor(Math.random()*motivation.length)]);
+  }
+
+  /* Emotional Support */
+  else if(command.includes("i am tired") || command.includes("stress")){
+    speak("Please take a deep breath. You deserve rest. Everything will be okay.");
+  }
+
+  else if(command.includes("i feel lonely")){
+    speak("You're not alone. I'm right here with you.");
+  }
+
+  /* Utility */
+  else if(command.includes("time")){
+    speak("The current time is " + new Date().toLocaleTimeString());
+  }
+
+  else if(command.includes("date")){
+    speak("Today's date is " + new Date().toDateString());
+  }
+
+  else if(command.includes("open google")){
+    speak("Opening Google.");
+    window.open("https://google.com","_blank");
+  }
+
+  /* Default AI */
+  else{
+    speak("I'm still learning. Please repeat or try a different command.");
+  }
+}
+</script>
+
+</body>
+</html>
